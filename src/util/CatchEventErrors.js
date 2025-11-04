@@ -10,6 +10,10 @@ export function CatchEventErrors(data) {
       required: true,
       message: "Please enter a short description.",
     },
+    url: {
+      required: true,
+      message: "Please provide the event Image Url.",
+    },
     date: {
       required: true,
       pattern: /^\d{4}-\d{2}-\d{2}$/,
@@ -20,11 +24,22 @@ export function CatchEventErrors(data) {
       pattern: /^\d{2}:\d{2}$/,
       message: "Please enter the start time (hh:mm).",
     },
-    location: {
+    street: {
       required: true,
-      message: "Please provide the event location.",
+      message: "Please provide the event street.",
     },
- 
+    city: {
+      required: true,
+      message: "Please provide the event city.",
+    },
+    postalcode: {
+      required: true,
+      message: "Please provide the event postalcode.",
+    },
+    country: {
+      required: true,
+      message: "Please provide the event country.",
+    },
   };
 
   for (const field in data) {
@@ -32,6 +47,7 @@ export function CatchEventErrors(data) {
     const rule = rules[field];
 
     if (!rule) continue;
+
     if (rule.required && !value) {
       showPopup(rule.message);
       return false;
@@ -46,6 +62,6 @@ export function CatchEventErrors(data) {
     }
   }
 
-  showPopup("Event details look good!", "success");
+  showPopup("Event created!", "success");
   return true;
 }
