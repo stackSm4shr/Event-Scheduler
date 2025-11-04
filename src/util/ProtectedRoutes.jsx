@@ -1,11 +1,12 @@
 import { Outlet, Navigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import showPopup from "./showPopup.js";
 
 const ProtectedRoutes = () => {
-  // const user = null; // Simulate an unauthenticated user
-const user =localStorage.getItem("token")
-  if (user==="no") {
-    showPopup("Please Sign Up first!");
+  const { token } = useAuth();
+
+  if (!token || token === "no") {
+    showPopup("Please sign up first!", "error");
     return <Navigate to="/signup" />;
   }
 

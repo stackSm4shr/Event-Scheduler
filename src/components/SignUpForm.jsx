@@ -2,8 +2,10 @@ import { Link } from "react-router";
 import { CreateUser } from "../util";
 import { CatchErrors } from "../util/CatchErrors";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export function SignUpForm() {
+  const navigate = useNavigate();
   const initialFormState = {
     firstName: "",
     email: "",
@@ -23,6 +25,7 @@ export function SignUpForm() {
     }
     CreateUser(signUpInfo);
     setsignUpInfo(initialFormState);
+    navigate("/signin");
   }
 
   return (
@@ -91,8 +94,8 @@ export function SignUpForm() {
               }
             />
           </div>
-          <div>
-            <button className="btn btn-block">Sign Up</button>
+          <div className="text-center">
+            <button className="btn btn-primary">Sign Up</button>
           </div>
           <div className="text-center">
             <p className="text-gray-700">Already have an account ?</p>

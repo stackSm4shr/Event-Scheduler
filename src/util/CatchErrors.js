@@ -56,6 +56,6 @@ export function CatchErrors(data) {
   }
 
   // all is ok
-  showPopup("Everything is fine!", "success");
+  showPopup("User created!", "success");
   return true;
 }

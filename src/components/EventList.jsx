@@ -1,7 +1,6 @@
 import { EventCard } from "../components/EventCard";
-
-
 import { useLoaderData } from "react-router"; 
+
 export function EventList() {
   const {events}= useLoaderData();
   return (
